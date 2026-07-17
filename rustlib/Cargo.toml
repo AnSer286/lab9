@@ -1,0 +1,15 @@
+[package]
+name = "fastcalc"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+# The Python import name. "cdylib" builds the shared library maturin turns into
+# a wheel; "rlib" lets `cargo test` compile and run the #[cfg(test)] unit tests.
+name = "fastcalc"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# The extension-module feature is enabled by maturin (see pyproject.toml) so it
+# is NOT listed here — that keeps `cargo test` able to link libpython.
+pyo3 = "0.29"

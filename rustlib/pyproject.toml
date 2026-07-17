@@ -1,0 +1,18 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "fastcalc"
+version = "0.1.0"
+description = "Rust extension module (PyO3) for the Rust-vs-Python speed comparison"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Rust",
+    "Programming Language :: Python :: Implementation :: CPython",
+]
+
+[tool.maturin]
+# Enable pyo3's extension-module feature only for the wheel build; cargo test
+# stays free of it so the Rust unit tests can link against libpython.
+features = ["pyo3/extension-module"]
