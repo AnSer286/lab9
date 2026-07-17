@@ -48,3 +48,23 @@ def test_compare_harness_agrees():
     assert row["rust_s"] >= 0.0
     assert row["py_s"] >= 0.0
     assert row["speedup"] > 0.0
+
+
+@pytest.mark.parametrize("func", [
+    lambda: fastcalc.sum_of_squares(-1),
+    lambda: fastcalc.count_primes(-5),
+])
+def test_negative_input_rejected(func):
+    # The Rust signatures take u64; PyO3 refuses negative integers.
+    with pytest.raises(OverflowError):
+        func()
+
+
+@pytest.mark.parametrize("func", [
+    lambda: fastcalc.sum_of_squares(3.5),
+    lambda: fastcalc.count_primes(3.5),
+])
+def test_non_integer_input_rejected(func):
+    # A float cannot be coerced to the u64 argument.
+    with pytest.raises(TypeError):
+        func()
