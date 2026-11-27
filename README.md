@@ -19,7 +19,7 @@
 ## Структура
 
 ```
-mitp/lab9/
+лаб9/
 ├── go/                     # один Go-модуль (lab9go), два бинаря
 │   ├── go.mod
 │   ├── jsoncalc/           # задание 4: JSON stdin → расчёт → JSON stdout
